@@ -8,10 +8,10 @@
       { "name": "Office Spaces", "count": 8, "value": 0 }
     ],
     "statusData": [
-      { "name": "Available", "value": 142, "color": "#22C55E" },
-      { "name": "Allocated", "value": 89, "color": "#3B82F6" },
-      { "name": "Reserved", "value": 34, "color": "#7C3AED" },
-      { "name": "Under Maintenance", "value": 12, "color": "#F97316" },
+      { "name": "Available", "value": 142, "color": "#10B981" },
+      { "name": "Allocated", "value": 89, "color": "#345D8C" },
+      { "name": "Reserved", "value": 34, "color": "#1E3A5F" },
+      { "name": "Under Maintenance", "value": 12, "color": "#F59E0B" },
       { "name": "Lost", "value": 3, "color": "#EF4444" },
       { "name": "Disposed", "value": 18, "color": "#94A3B8" }
     ],
@@ -270,9 +270,9 @@
       { "month": "Jun", "Electronics": 9, "HeavyMachinery": 4, "Fleet": 3 }
     ],
     "deptAlloc": [
-      { "name": "Engineering", "value": 45, "color": "#2563EB" },
-      { "name": "Logistics", "value": 25, "color": "#3B82F6" },
-      { "name": "Operations", "value": 20, "color": "#7C3AED" },
+      { "name": "Engineering", "value": 45, "color": "#1E3A5F" },
+      { "name": "Logistics", "value": 25, "color": "#345D8C" },
+      { "name": "Operations", "value": 20, "color": "#334155" },
       { "name": "HR", "value": 10, "color": "#94A3B8" }
     ],
     "heatmapData": [

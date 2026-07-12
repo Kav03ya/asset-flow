@@ -10,6 +10,7 @@ import { Audits } from './pages/Audits';
 import { OrganizationSetup } from './pages/OrganizationSetup';
 import { Reports } from './pages/Reports';
 import { Notifications } from './pages/Notifications';
+import { Settings } from './pages/Settings';
 import { Login } from './pages/Login';
 
 // Private Route Guard verifying auth session presence
@@ -43,6 +44,7 @@ function App() {
             <Route path="setup" element={<OrganizationSetup />} />
             <Route path="reports" element={<Reports />} />
             <Route path="notifications" element={<Notifications />} />
+            <Route path="settings" element={<Settings />} />
           </Route>
 
           {/* Fallback Catch-all redirection */}

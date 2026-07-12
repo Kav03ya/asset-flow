@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Package, 
-  Users, 
-  Calendar, 
-  Wrench, 
-  Clipboard, 
-  TrendingUp, 
-  AlertCircle, 
-  Plus, 
-  ArrowRight,
-  Clock,
-  CheckCircle,
-  FileText
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { 
   ResponsiveContainer, 
   BarChart, 
@@ -32,6 +19,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../co
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 import mockDb from '../data/data.json';
 
@@ -39,7 +27,8 @@ const { categoryData, statusData, utilizationTrend, recentActivities } = mockDb.
 
 export const Dashboard: React.FC = () => {
   const { user } = useAuth();
-  const [activities, setActivities] = useState(recentActivities);
+  const navigate = useNavigate();
+  const [activities] = useState(recentActivities);
 
   return (
     <div className="space-y-6">
@@ -51,92 +40,61 @@ export const Dashboard: React.FC = () => {
         </div>
         <div className="flex items-center space-x-2">
           <Badge variant="info">{user?.role} Mode</Badge>
-          <span className="text-xs text-brand-text-secondary">Last synchronized: Just now</span>
         </div>
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {/* KPI 1 */}
-        <Card className="p-4 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-text-secondary uppercase">Available</span>
-            <div className="bg-emerald-50 text-brand-success p-1.5 rounded-lg border border-emerald-100">
-              <CheckCircle className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-bold text-brand-text-primary">142</h3>
+        <Card className="p-4 hover:shadow-soft transition-shadow duration-150">
+          <span className="text-xs font-semibold text-brand-text-secondary uppercase tracking-wider block">Available</span>
+          <div className="mt-2.5">
+            <h3 className="text-3xl font-bold text-brand-text-primary">142</h3>
             <p className="text-[10px] text-brand-success font-medium mt-1">Ready for deployment</p>
           </div>
         </Card>
 
         {/* KPI 2 */}
-        <Card className="p-4 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-text-secondary uppercase">Allocated</span>
-            <div className="bg-blue-50 text-brand-primary p-1.5 rounded-lg border border-blue-100">
-              <Package className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-bold text-brand-text-primary">89</h3>
+        <Card className="p-4 hover:shadow-soft transition-shadow duration-150">
+          <span className="text-xs font-semibold text-brand-text-secondary uppercase tracking-wider block">Allocated</span>
+          <div className="mt-2.5">
+            <h3 className="text-3xl font-bold text-brand-text-primary">89</h3>
             <p className="text-[10px] text-brand-primary font-medium mt-1">Currently in use</p>
           </div>
         </Card>
 
         {/* KPI 3 */}
-        <Card className="p-4 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-text-secondary uppercase">Maintenance</span>
-            <div className="bg-orange-50 text-brand-maintenance p-1.5 rounded-lg border border-orange-100">
-              <Wrench className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-bold text-brand-text-primary">5</h3>
-            <p className="text-[10px] text-brand-maintenance font-medium mt-1">Undergoing repair today</p>
+        <Card className="p-4 hover:shadow-soft transition-shadow duration-150">
+          <span className="text-xs font-semibold text-brand-text-secondary uppercase tracking-wider block">Maintenance</span>
+          <div className="mt-2.5">
+            <h3 className="text-3xl font-bold text-brand-text-primary">5</h3>
+            <p className="text-[10px] text-brand-warning font-medium mt-1">Undergoing repair today</p>
           </div>
         </Card>
 
         {/* KPI 4 */}
-        <Card className="p-4 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-text-secondary uppercase">Returns Due</span>
-            <div className="bg-red-50 text-brand-danger p-1.5 rounded-lg border border-red-100">
-              <Clock className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-bold text-brand-text-primary">12</h3>
+        <Card className="p-4 hover:shadow-soft transition-shadow duration-150">
+          <span className="text-xs font-semibold text-brand-text-secondary uppercase tracking-wider block">Returns Due</span>
+          <div className="mt-2.5">
+            <h3 className="text-3xl font-bold text-brand-text-primary">12</h3>
             <p className="text-[10px] text-brand-danger font-medium mt-1">3 Overdue returns</p>
           </div>
         </Card>
 
         {/* KPI 5 */}
-        <Card className="p-4 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-text-secondary uppercase">Bookings</span>
-            <div className="bg-purple-50 text-brand-reserved p-1.5 rounded-lg border border-purple-100">
-              <Calendar className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-bold text-brand-text-primary">8</h3>
-            <p className="text-[10px] text-brand-reserved font-medium mt-1">Active schedules today</p>
+        <Card className="p-4 hover:shadow-soft transition-shadow duration-150">
+          <span className="text-xs font-semibold text-brand-text-secondary uppercase tracking-wider block">Bookings</span>
+          <div className="mt-2.5">
+            <h3 className="text-3xl font-bold text-brand-text-primary">8</h3>
+            <p className="text-[10px] text-[#345D8C] font-medium mt-1">Active schedules today</p>
           </div>
         </Card>
 
         {/* KPI 6 */}
-        <Card className="p-4 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-text-secondary uppercase">Pending Actions</span>
-            <div className="bg-amber-50 text-brand-warning p-1.5 rounded-lg border border-amber-100">
-              <AlertCircle className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <h3 className="text-2xl font-bold text-brand-text-primary">4</h3>
+        <Card className="p-4 hover:shadow-soft transition-shadow duration-150">
+          <span className="text-xs font-semibold text-brand-text-secondary uppercase tracking-wider block">Pending Actions</span>
+          <div className="mt-2.5">
+            <h3 className="text-3xl font-bold text-brand-text-primary">4</h3>
             <p className="text-[10px] text-brand-warning font-medium mt-1">Requests need approval</p>
           </div>
         </Card>
@@ -157,10 +115,10 @@ export const Dashboard: React.FC = () => {
                 <XAxis dataKey="name" stroke="#64748B" fontSize={11} tickLine={false} />
                 <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '8px' }}
-                  labelStyle={{ fontWeight: 'bold', color: '#1E293B' }}
+                  contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '10px' }}
+                  labelStyle={{ fontWeight: 'bold', color: '#0F172A' }}
                 />
-                <Bar dataKey="count" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="count" fill="#1E3A5F" radius={[4, 4, 0, 0]} maxBarSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -190,7 +148,7 @@ export const Dashboard: React.FC = () => {
                     ))}
                   </Pie>
                   <Tooltip 
-                    contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '8px' }}
+                    contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '10px' }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -220,45 +178,39 @@ export const Dashboard: React.FC = () => {
                 <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
                 <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '8px' }}
+                  contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '10px' }}
                 />
                 <Legend verticalAlign="top" height={36} iconType="circle" fontSize={11} />
-                <Line type="monotone" dataKey="Active" stroke="#2563EB" strokeWidth={2} activeDot={{ r: 6 }} dot={{ r: 3 }} />
-                <Line type="monotone" dataKey="Maintenance" stroke="#F97316" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Active" stroke="#1E3A5F" strokeWidth={2} activeDot={{ r: 6 }} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Maintenance" stroke="#F59E0B" strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
       </div>
 
-      {/* Bottom Layout: Recent Activities & Actions */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Bottom Layout: Recent Activities */}
+      <div className="grid grid-cols-1">
         {/* Recent Activity */}
-        <Card className="lg:col-span-2">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <div>
               <CardTitle>Recent Activity Logs</CardTitle>
               <CardDescription>Audit ledger of resource modifications and logs</CardDescription>
             </div>
-            <Button variant="ghost" size="sm" className="text-xs text-brand-primary font-semibold flex items-center hover:bg-blue-50">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => navigate('/notifications')}
+              className="text-xs text-brand-primary font-medium flex items-center hover:bg-brand-primary-bgLight/40"
+            >
               View Audit Trails <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </CardHeader>
           <CardContent>
             <div className="divide-y divide-brand-border">
               {activities.map((act) => (
-                <div key={act.id} className="py-3 flex items-start space-x-3 text-sm">
-                  <div className={`p-1.5 rounded-full mt-0.5 border ${
-                    act.type === 'success' ? 'bg-emerald-50 text-brand-success border-emerald-100' :
-                    act.type === 'warning' ? 'bg-orange-50 text-brand-maintenance border-orange-100' :
-                    act.type === 'danger' ? 'bg-red-50 text-brand-danger border-red-100' :
-                    'bg-slate-50 text-slate-500 border-slate-100'
-                  }`}>
-                    {act.type === 'success' ? <CheckCircle className="w-3.5 h-3.5" /> :
-                     act.type === 'warning' ? <Wrench className="w-3.5 h-3.5" /> :
-                     act.type === 'danger' ? <AlertCircle className="w-3.5 h-3.5" /> :
-                     <FileText className="w-3.5 h-3.5" />}
-                  </div>
+                <div key={act.id} className="py-3 flex items-start text-sm">
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-brand-text-primary">{act.action}</span>
@@ -269,40 +221,6 @@ export const Dashboard: React.FC = () => {
                 </div>
               ))}
             </div>
-          </CardContent>
-        </Card>
-
-        {/* Quick Actions */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Quick Administrative Tools</CardTitle>
-            <CardDescription>Common ERP operations based on role</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <Button 
-              className="w-full justify-start text-left font-medium py-2.5" 
-              variant="outline"
-              disabled={user?.role === 'Employee'}
-            >
-              <Plus className="w-4 h-4 mr-2 text-brand-primary" />
-              Register New Asset
-            </Button>
-            <Button className="w-full justify-start text-left font-medium py-2.5" variant="outline">
-              <Calendar className="w-4 h-4 mr-2 text-brand-reserved" />
-              Book Shared Resource
-            </Button>
-            <Button className="w-full justify-start text-left font-medium py-2.5" variant="outline">
-              <Wrench className="w-4 h-4 mr-2 text-brand-maintenance" />
-              Raise Maintenance Order
-            </Button>
-            <Button 
-              className="w-full justify-start text-left font-medium py-2.5" 
-              variant="outline"
-              disabled={user?.role !== 'Admin'}
-            >
-              <Users className="w-4 h-4 mr-2 text-slate-500" />
-              Promote Directory Staff
-            </Button>
           </CardContent>
         </Card>
       </div>

@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, notificationsCo
         <input
           type="text"
           placeholder="Search assets, audits, booking schedules..."
-          className="w-full h-9 bg-slate-50 border border-brand-border rounded-lg pl-10 pr-4 text-sm focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all duration-150 placeholder:text-slate-400"
+          className="w-full h-9 bg-brand-secondary-bg border border-brand-border rounded-enterprise pl-10 pr-4 text-sm focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all duration-150 placeholder:text-slate-400"
         />
       </div>
 
@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, notificationsCo
         {/* User profile details and Logout */}
         <div className="flex items-center space-x-3 border-l border-brand-border pl-4">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-xs font-bold text-brand-primary border border-blue-200">
+            <div className="w-8 h-8 rounded-full bg-brand-primary-bgLight flex items-center justify-center text-xs font-bold text-brand-primary border border-brand-primary-bgLight">
               {user?.name ? user.name.split(' ').map(n => n[0]).join('') : <User className="w-4 h-4" />}
             </div>
             <div className="hidden lg:flex flex-col text-left">

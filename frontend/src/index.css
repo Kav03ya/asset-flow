@@ -4,18 +4,24 @@
 
 @layer base {
   body {
-    @apply bg-brand-bg text-brand-text-primary font-sans antialiased overflow-y-auto selection:bg-blue-100 selection:text-blue-900;
+    @apply bg-brand-bg text-brand-text-primary font-sans antialiased overflow-y-auto selection:bg-brand-primary-bgLight selection:text-brand-primary;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-weight: 400; /* Body: 400 */
   }
 
-  /* Focus rings across interactive controls */
+  /* Focus rings across interactive controls - Blue focus state */
   a, button, select, input, textarea {
     @apply focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none;
   }
 
   /* Clear typography hierarchy for human-crafted professional style */
   h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight font-bold text-slate-900;
+    @apply tracking-tight text-brand-text-primary;
+    font-weight: 600; /* Headings: 600 */
+  }
+  
+  .section-title {
+    font-weight: 500; /* Section titles: 500 */
   }
 }
 

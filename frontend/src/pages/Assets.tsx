@@ -252,7 +252,7 @@ export const Assets: React.FC = () => {
         </div>
         <div className="flex items-center space-x-2">
           <Button onClick={() => setIsRegisterOpen(true)} disabled={user?.role === 'Employee'}>
-            <Plus className="w-4 h-4 mr-1.5" /> Register Asset
+            Register Asset
           </Button>
         </div>
       </div>
@@ -267,7 +267,7 @@ export const Assets: React.FC = () => {
               placeholder="Search by tag, name, holder..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 bg-slate-50 border border-brand-border rounded-lg pl-10 pr-4 text-sm focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+              className="w-full h-10 bg-brand-secondary-bg border border-brand-border rounded-enterprise pl-10 pr-4 text-sm focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
             />
           </div>
 
@@ -347,8 +347,7 @@ export const Assets: React.FC = () => {
                         <div className="flex flex-col">
                           <span className="font-medium">{asset.currentHolder}</span>
                           {asset.expectedReturn && (
-                            <span className={`text-[10px] flex items-center ${isOverdue ? 'text-brand-danger font-semibold' : 'text-brand-text-secondary'}`}>
-                              <Calendar className="w-3 h-3 mr-0.5" /> 
+                            <span className={`text-[10px] ${isOverdue ? 'text-brand-danger font-semibold' : 'text-brand-text-secondary'}`}>
                               Due: {asset.expectedReturn} {isOverdue && '(Overdue)'}
                             </span>
                           )}
@@ -361,10 +360,10 @@ export const Assets: React.FC = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="px-2 py-1 text-xs"
+                        className="text-xs"
                         onClick={() => { setSelectedAsset(asset); setIsHistoryOpen(true); }}
                       >
-                        <History className="w-3.5 h-3.5" />
+                        History
                       </Button>
                       
                       {asset.status === 'Available' && (
@@ -375,10 +374,10 @@ export const Assets: React.FC = () => {
                           onClick={() => { setSelectedAsset(asset); setIsAllocateOpen(true); }}
                           disabled={user?.role === 'Employee'}
                         >
-                          <UserCheck className="w-3.5 h-3.5 mr-1" /> Allocate
+                          Allocate
                         </Button>
                       )}
-
+ 
                       {asset.status === 'Allocated' && (
                         <>
                           <Button
@@ -388,7 +387,7 @@ export const Assets: React.FC = () => {
                             onClick={() => { setSelectedAsset(asset); setIsAllocateOpen(true); }}
                             disabled={user?.role === 'Employee'}
                           >
-                            <ArrowLeftRight className="w-3.5 h-3.5 mr-1" /> Transfer
+                            Transfer
                           </Button>
                           <Button
                             variant="outline"
@@ -397,7 +396,7 @@ export const Assets: React.FC = () => {
                             onClick={() => { setSelectedAsset(asset); setIsReturnOpen(true); }}
                             disabled={user?.role === 'Employee'}
                           >
-                            <RotateCcw className="w-3.5 h-3.5 mr-1" /> Check-in
+                            Check-in
                           </Button>
                         </>
                       )}
@@ -495,8 +494,7 @@ export const Assets: React.FC = () => {
               <Alert variant="danger" title="Allocation Conflict Detected">
                 {conflictNotice}
               </Alert>
-              <div className="bg-slate-50 border border-brand-border p-4 rounded-enterprise flex items-start space-x-3 text-xs text-brand-text-secondary">
-                <Info className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
+              <div className="bg-brand-secondary-bg border border-brand-border p-4 rounded-enterprise text-xs text-brand-text-secondary">
                 <div>
                   <p className="font-semibold text-brand-text-primary mb-1">Transfer Request Workflow</p>
                   By proceeding, a **Transfer Order** will be logged. Once approved by the department manager or an Asset Manager, the asset holder registration updates automatically from **{selectedAsset?.currentHolder}** to the new assignee.
@@ -511,7 +509,7 @@ export const Assets: React.FC = () => {
             </div>
           ) : (
             <>
-              <div className="bg-blue-50 border border-blue-100 p-4 rounded-enterprise text-xs space-y-1">
+              <div className="bg-brand-primary-bgSoft border border-brand-primary-bgLight p-4 rounded-enterprise text-xs space-y-1">
                 <div className="font-semibold text-brand-text-primary">Allocating: {selectedAsset?.name} ({selectedAsset?.tag})</div>
                 <div className="text-brand-text-secondary">Current Location: {selectedAsset?.location}</div>
               </div>
@@ -546,7 +544,7 @@ export const Assets: React.FC = () => {
       {/* MODAL 3: Check-in Asset */}
       <Modal isOpen={isReturnOpen} onClose={() => { setIsReturnOpen(false); setSelectedAsset(null); }} title="Check-in Asset (Return)">
         <form onSubmit={handleReturn} className="space-y-4">
-          <div className="bg-slate-50 p-4 rounded-enterprise text-xs space-y-1">
+          <div className="bg-brand-secondary-bg border border-brand-border p-4 rounded-enterprise text-xs space-y-1">
             <div className="font-semibold text-brand-text-primary">Check-in: {selectedAsset?.name}</div>
             <div className="text-brand-text-secondary">Assignee: {selectedAsset?.currentHolder}</div>
           </div>

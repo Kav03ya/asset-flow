@@ -16,20 +16,20 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseStyle = 'inline-flex items-center justify-center font-medium transition-all duration-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none active:scale-[0.98] rounded-lg';
+  const baseStyle = 'inline-flex items-center justify-center font-medium transition-all duration-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none active:scale-[0.98] rounded-enterprise';
   
   const variants = {
-    primary: 'bg-brand-primary hover:bg-blue-700 active:bg-blue-800 text-white focus:ring-brand-primary border border-transparent shadow-sm',
-    secondary: 'bg-white hover:bg-slate-50 active:bg-slate-100 text-brand-text-primary border border-brand-border focus:ring-slate-400 shadow-sm',
-    danger: 'bg-brand-danger hover:bg-red-700 active:bg-red-800 text-white focus:ring-brand-danger border border-transparent shadow-sm',
-    outline: 'bg-transparent border border-brand-border text-brand-text-primary hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100 focus:ring-slate-400',
-    ghost: 'bg-transparent text-brand-text-secondary hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 focus:ring-slate-400',
+    primary: 'bg-brand-primary hover:bg-brand-primary-light active:bg-brand-primary-dark text-white focus:ring-brand-primary border border-transparent shadow-soft',
+    secondary: 'bg-white hover:bg-brand-secondary-bg active:bg-brand-secondary-light/30 text-brand-secondary-dark border border-brand-secondary-light focus:ring-brand-secondary-medium shadow-soft',
+    danger: 'bg-brand-danger hover:bg-red-600 active:bg-red-700 text-white focus:ring-brand-danger border border-transparent shadow-soft',
+    outline: 'bg-transparent border border-brand-secondary-light text-brand-text-primary hover:bg-brand-secondary-bg active:bg-brand-secondary-light/20 focus:ring-brand-secondary-medium',
+    ghost: 'bg-transparent text-brand-text-secondary hover:bg-brand-secondary-bg hover:text-brand-primary-dark active:bg-brand-secondary-light/20 focus:ring-brand-secondary-medium',
   };
 
   const sizes = {
-    sm: 'px-3 py-1.5 text-xs font-semibold',
-    md: 'px-4 py-2 text-sm font-semibold',
-    lg: 'px-5 py-2.5 text-base font-semibold',
+    sm: 'px-3 py-1.5 text-xs font-medium',
+    md: 'px-4 py-2 text-sm font-medium',
+    lg: 'px-5 py-2.5 text-base font-medium',
   };
 
   return (

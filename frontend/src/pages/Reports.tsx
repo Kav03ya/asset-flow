@@ -96,9 +96,9 @@ export const Reports: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="name" stroke="#64748B" fontSize={11} tickLine={false} />
                 <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
-                <Tooltip contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '8px' }} />
+                <Tooltip contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '10px' }} />
                 <Legend verticalAlign="top" height={36} iconType="circle" fontSize={11} />
-                <Bar dataKey="UsedHours" name="Active Hours" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="UsedHours" name="Active Hours" fill="#1E3A5F" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="IdleHours" name="Idle Hours" fill="#94A3B8" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -114,23 +114,13 @@ export const Reports: React.FC = () => {
           <CardContent className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={maintenanceFreq} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="colorElec" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563EB" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#2563EB" stopOpacity={0}/>
-                  </linearGradient>
-                  <linearGradient id="colorMach" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#F97316" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#F97316" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
                 <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
-                <Tooltip contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '8px' }} />
+                <Tooltip contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '10px' }} />
                 <Legend verticalAlign="top" height={36} iconType="circle" fontSize={11} />
-                <Area type="monotone" dataKey="Electronics" stroke="#2563EB" fillOpacity={1} fill="url(#colorElec)" strokeWidth={2} />
-                <Area type="monotone" dataKey="HeavyMachinery" stroke="#F97316" fillOpacity={1} fill="url(#colorMach)" strokeWidth={2} />
+                <Area type="monotone" dataKey="Electronics" stroke="#1E3A5F" fillOpacity={0.08} fill="#1E3A5F" strokeWidth={2} />
+                <Area type="monotone" dataKey="HeavyMachinery" stroke="#F59E0B" fillOpacity={0.08} fill="#F59E0B" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </CardContent>
@@ -159,7 +149,7 @@ export const Reports: React.FC = () => {
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '8px' }} />
+                  <Tooltip contentStyle={{ background: '#FFFFFF', borderColor: '#E2E8F0', borderRadius: '10px' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -199,7 +189,7 @@ export const Reports: React.FC = () => {
                         key={hourIdx}
                         className="flex-1 h-8 rounded transition-all hover:scale-105"
                         style={{
-                          backgroundColor: '#2563EB',
+                          backgroundColor: '#1E3A5F',
                           opacity: intensity
                         }}
                         title={`${row.day} at ${hoursLabels[hourIdx]} - Load Density: ${Math.round(intensity * 100)}%`}
@@ -211,10 +201,10 @@ export const Reports: React.FC = () => {
             </div>
             <div className="flex items-center justify-end space-x-2 text-[10px] text-brand-text-secondary font-medium">
               <span>Idle (0%)</span>
-              <div className="w-2.5 h-2.5 bg-blue-600 opacity-20 rounded" />
-              <div className="w-2.5 h-2.5 bg-blue-600 opacity-50 rounded" />
-              <div className="w-2.5 h-2.5 bg-blue-600 opacity-80 rounded" />
-              <div className="w-2.5 h-2.5 bg-blue-600 opacity-95 rounded" />
+              <div className="w-2.5 h-2.5 bg-brand-primary opacity-20 rounded" />
+              <div className="w-2.5 h-2.5 bg-brand-primary opacity-50 rounded" />
+              <div className="w-2.5 h-2.5 bg-brand-primary opacity-80 rounded" />
+              <div className="w-2.5 h-2.5 bg-brand-primary opacity-95 rounded" />
               <span>Peak (100%)</span>
             </div>
           </CardContent>

@@ -142,7 +142,7 @@ export const Maintenance: React.FC = () => {
           <p className="text-sm text-brand-text-secondary">Route repair logs and handle validation workflow before technicians start work.</p>
         </div>
         <Button onClick={() => setIsRequestModalOpen(true)}>
-          <Plus className="w-4 h-4 mr-1.5" /> Raise Request
+          Raise Request
         </Button>
       </div>
 
@@ -150,7 +150,7 @@ export const Maintenance: React.FC = () => {
       <div className="border-b border-brand-border flex space-x-6">
         <button
           onClick={() => setActiveFilterTab('All')}
-          className={`py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`py-3 text-sm font-medium border-b-2 transition-all ${
             activeFilterTab === 'All' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'
@@ -160,7 +160,7 @@ export const Maintenance: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveFilterTab('Pending')}
-          className={`py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`py-3 text-sm font-medium border-b-2 transition-all ${
             activeFilterTab === 'Pending' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'
@@ -170,7 +170,7 @@ export const Maintenance: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveFilterTab('Active')}
-          className={`py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`py-3 text-sm font-medium border-b-2 transition-all ${
             activeFilterTab === 'Active' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'
@@ -180,7 +180,7 @@ export const Maintenance: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveFilterTab('Resolved')}
-          className={`py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`py-3 text-sm font-medium border-b-2 transition-all ${
             activeFilterTab === 'Resolved' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'
@@ -251,26 +251,24 @@ export const Maintenance: React.FC = () => {
                     <TableCell className="text-right space-x-1">
                       {/* Manager approvals for Pending requests */}
                       {o.status === 'Pending' && (
-                        <div className="flex justify-end space-x-1">
+                        <div className="flex justify-end space-x-1.5">
                           <Button 
                             variant="primary" 
                             size="sm" 
                             onClick={() => handleApprove(o.id)}
-                            className="px-2 py-1 text-xs"
+                            className="text-xs px-2.5 py-1"
                             disabled={!isManager}
-                            title="Approve Order"
                           >
-                            <Check className="w-3.5 h-3.5" />
+                            Approve
                           </Button>
                           <Button 
                             variant="danger" 
                             size="sm" 
                             onClick={() => handleReject(o.id)}
-                            className="px-2 py-1 text-xs"
+                            className="text-xs px-2.5 py-1"
                             disabled={!isManager}
-                            title="Reject Order"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            Reject
                           </Button>
                         </div>
                       )}
@@ -284,7 +282,7 @@ export const Maintenance: React.FC = () => {
                           onClick={() => setAssigningOrder(o)}
                           disabled={!isManager}
                         >
-                          <UserCheck className="w-3.5 h-3.5 mr-1" /> Assign Tech
+                          Assign
                         </Button>
                       )}
 
@@ -296,7 +294,7 @@ export const Maintenance: React.FC = () => {
                           className="text-xs text-brand-maintenance hover:bg-orange-50 border-orange-200"
                           onClick={() => handleStartWork(o.id)}
                         >
-                          <Play className="w-3.5 h-3.5 mr-1" /> Start Repair
+                          Start Repair
                         </Button>
                       )}
 
@@ -307,13 +305,13 @@ export const Maintenance: React.FC = () => {
                           className="text-xs text-brand-success hover:bg-emerald-50 border-emerald-200"
                           onClick={() => handleResolve(o.id)}
                         >
-                          <CheckCircle className="w-3.5 h-3.5 mr-1" /> Resolve
+                          Resolve
                         </Button>
                       )}
 
                       {o.status === 'Resolved' && (
-                        <span className="text-xs font-semibold text-brand-success flex items-center justify-end">
-                          <Check className="w-4.5 h-4.5 mr-1" /> Closed
+                        <span className="text-xs font-medium text-brand-success flex items-center justify-end">
+                          Closed
                         </span>
                       )}
                     </TableCell>
@@ -360,7 +358,7 @@ export const Maintenance: React.FC = () => {
               rows={3}
               value={newRequest.issue}
               onChange={(e) => setNewRequest({ ...newRequest, issue: e.target.value })}
-              className="flex w-full rounded-lg border border-brand-border bg-white px-3 py-2 text-sm text-brand-text-primary transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary placeholder:text-slate-400 focus:outline-none"
+              className="flex w-full rounded-enterprise border border-brand-border bg-white px-3 py-2 text-sm text-brand-text-primary transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary placeholder:text-slate-400 focus:outline-none"
             />
           </div>
           <div className="flex justify-end space-x-2 pt-2 border-t border-brand-border">
@@ -373,7 +371,7 @@ export const Maintenance: React.FC = () => {
       {/* MODAL 2: Assign Technician */}
       <Modal isOpen={assigningOrder !== null} onClose={() => setAssigningOrder(null)} title="Assign Maintenance Specialist">
         <form onSubmit={handleAssignTechnician} className="space-y-4">
-          <div className="bg-slate-50 p-4 rounded-enterprise text-xs space-y-1">
+          <div className="bg-brand-secondary-bg border border-brand-border p-4 rounded-enterprise text-xs space-y-1">
             <div className="font-semibold text-brand-text-primary">Order: {assigningOrder?.id}</div>
             <div className="text-brand-text-secondary">Fault: {assigningOrder?.issue}</div>
           </div>

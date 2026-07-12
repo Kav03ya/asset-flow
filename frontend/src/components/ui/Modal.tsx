@@ -40,7 +40,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
       />
 
       {/* Modal Box */}
-      <div className={`bg-white rounded-enterprise shadow-lg border border-brand-border w-full ${sizeClasses[size]} relative z-10 transform transition-all duration-200 flex flex-col max-h-[90vh]`}>
+      <div className={`bg-white rounded-card shadow-medium border border-brand-border w-full ${sizeClasses[size]} relative z-10 transform transition-all duration-200 flex flex-col max-h-[90vh]`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-brand-border">
           <h3 className="text-base font-semibold text-brand-text-primary">{title}</h3>

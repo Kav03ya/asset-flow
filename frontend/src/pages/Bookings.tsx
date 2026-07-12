@@ -141,7 +141,7 @@ export const Bookings: React.FC = () => {
           <p className="text-sm text-brand-text-secondary">Book shared rooms, vehicles, and tools with real-time overlap validation.</p>
         </div>
         <Button onClick={() => setIsBookModalOpen(true)}>
-          <Plus className="w-4 h-4 mr-1.5" /> Book Resource
+          Book Resource
         </Button>
       </div>
 
@@ -156,10 +156,10 @@ export const Bookings: React.FC = () => {
           <CardContent className="space-y-2">
             <button
               onClick={() => setSelectedResourceFilter('All')}
-              className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-lg flex items-center justify-between border ${
+              className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-enterprise flex items-center justify-between border ${
                 selectedResourceFilter === 'All' 
-                  ? 'bg-blue-50 text-brand-primary border-blue-200' 
-                  : 'bg-white text-brand-text-secondary hover:bg-slate-50 border-brand-border'
+                  ? 'bg-brand-primary-bgSoft text-brand-primary border-brand-primary-bgLight' 
+                  : 'bg-white text-brand-text-secondary hover:bg-brand-secondary-bg border-brand-border'
               }`}
             >
               <span>All Resources</span>
@@ -170,18 +170,18 @@ export const Bookings: React.FC = () => {
               <button
                 key={r.id}
                 onClick={() => setSelectedResourceFilter(r.id)}
-                className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-lg flex flex-col space-y-1 border ${
+                className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-enterprise flex flex-col space-y-1 border ${
                   selectedResourceFilter === r.id 
-                    ? 'bg-blue-50 text-brand-primary border-blue-200' 
-                    : 'bg-white text-brand-text-secondary hover:bg-slate-50 border-brand-border'
+                    ? 'bg-brand-primary-bgSoft text-brand-primary border-brand-primary-bgLight' 
+                    : 'bg-white text-brand-text-secondary hover:bg-brand-secondary-bg border-brand-border'
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
                   <span className="truncate">{r.name}</span>
                   <Badge variant="neutral">{r.type}</Badge>
                 </div>
-                <span className="text-[10px] text-brand-text-secondary font-normal flex items-center">
-                  <MapPin className="w-2.5 h-2.5 mr-0.5" /> {r.location}
+                <span className="text-[10px] text-brand-text-secondary font-normal block">
+                  {r.location}
                 </span>
               </button>
             ))}
@@ -224,8 +224,8 @@ export const Bookings: React.FC = () => {
                         <TableCell className="font-medium">{b.user}</TableCell>
                         <TableCell>{b.date}</TableCell>
                         <TableCell>
-                          <span className="font-mono text-xs flex items-center bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">
-                            <Clock className="w-3 h-3 mr-1" /> {b.start} - {b.end}
+                          <span className="font-mono text-xs flex items-center bg-brand-secondary-bg text-brand-secondary-dark border border-brand-secondary-light/40 px-2 py-0.5 rounded-enterprise">
+                            {b.start} - {b.end}
                           </span>
                         </TableCell>
                         <TableCell className="text-brand-text-secondary max-w-xs truncate">{b.purpose}</TableCell>
@@ -246,10 +246,9 @@ export const Bookings: React.FC = () => {
                               variant="ghost" 
                               size="sm" 
                               onClick={() => handleCancelBooking(b.id)}
-                              className="text-brand-danger hover:bg-red-50 p-1"
-                              title="Cancel Reservation"
+                              className="text-brand-danger hover:bg-red-50 text-xs px-2 py-1 font-medium"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              Cancel
                             </Button>
                           )}
                         </TableCell>

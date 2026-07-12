@@ -130,7 +130,7 @@ export const OrganizationSetup: React.FC = () => {
       <div className="border-b border-brand-border flex space-x-6">
         <button
           onClick={() => setActiveTab('departments')}
-          className={`flex items-center space-x-2 py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center space-x-2 py-3 text-sm font-medium border-b-2 transition-all ${
             activeTab === 'departments' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'
@@ -141,7 +141,7 @@ export const OrganizationSetup: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab('categories')}
-          className={`flex items-center space-x-2 py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center space-x-2 py-3 text-sm font-medium border-b-2 transition-all ${
             activeTab === 'categories' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'
@@ -152,7 +152,7 @@ export const OrganizationSetup: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab('employees')}
-          className={`flex items-center space-x-2 py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center space-x-2 py-3 text-sm font-medium border-b-2 transition-all ${
             activeTab === 'employees' 
               ? 'border-brand-primary text-brand-primary' 
               : 'border-transparent text-brand-text-secondary hover:text-brand-text-primary'

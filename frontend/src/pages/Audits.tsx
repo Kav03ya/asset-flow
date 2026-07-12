@@ -149,7 +149,7 @@ export const Audits: React.FC = () => {
           <p className="text-sm text-brand-text-secondary">Run structured verification cycles and auto-compile discrepancy sheets.</p>
         </div>
         <Button onClick={() => setIsCreateModalOpen(true)} disabled={!isAuditorOrManager}>
-          <Plus className="w-4 h-4 mr-1.5" /> Start Audit Cycle
+          Start Audit Cycle
         </Button>
       </div>
 
@@ -159,7 +159,7 @@ export const Audits: React.FC = () => {
         <select
           value={activeCycleId}
           onChange={(e) => setActiveCycleId(e.target.value)}
-          className="bg-white border border-brand-border text-sm rounded-lg py-1.5 px-3 focus:ring-brand-primary"
+          className="bg-white border border-brand-border text-sm rounded-enterprise py-1.5 px-3 focus:ring-brand-primary"
         >
           {cycles.map(c => (
             <option key={c.id} value={c.id}>
@@ -168,8 +168,8 @@ export const Audits: React.FC = () => {
           ))}
         </select>
         {activeCycle?.status === 'Closed' && (
-          <Badge variant="neutral" className="flex items-center text-xs">
-            <Lock className="w-3.5 h-3.5 mr-1" /> Locked Archive
+          <Badge variant="neutral" className="text-xs">
+            Locked Archive
           </Badge>
         )}
       </div>
@@ -189,7 +189,7 @@ export const Audits: React.FC = () => {
                   <span className="text-brand-text-secondary">Completion Rate</span>
                   <span className="text-brand-primary font-mono">{progressPercent}%</span>
                 </div>
-                <div className="w-full bg-slate-100 rounded-full h-2">
+                <div className="w-full bg-brand-secondary-light/30 rounded-full h-2">
                   <div 
                     className="bg-brand-primary h-2 rounded-full transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
@@ -197,19 +197,19 @@ export const Audits: React.FC = () => {
                 </div>
                 
                 <div className="grid grid-cols-2 gap-2 pt-2 text-xs">
-                  <div className="bg-slate-50 border border-brand-border p-2.5 rounded-lg flex items-center justify-between">
+                  <div className="bg-brand-secondary-bg border border-brand-border p-2.5 rounded-enterprise flex items-center justify-between">
                     <span className="text-brand-text-secondary">Verified</span>
                     <span className="font-bold text-brand-success">{verifiedCount}</span>
                   </div>
-                  <div className="bg-slate-50 border border-brand-border p-2.5 rounded-lg flex items-center justify-between">
+                  <div className="bg-brand-secondary-bg border border-brand-border p-2.5 rounded-enterprise flex items-center justify-between">
                     <span className="text-brand-text-secondary">Pending</span>
                     <span className="font-bold text-slate-500">{pendingCount}</span>
                   </div>
-                  <div className="bg-slate-50 border border-brand-border p-2.5 rounded-lg flex items-center justify-between">
+                  <div className="bg-brand-secondary-bg border border-brand-border p-2.5 rounded-enterprise flex items-center justify-between">
                     <span className="text-brand-text-secondary">Missing</span>
                     <span className="font-bold text-brand-danger">{missingCount}</span>
                   </div>
-                  <div className="bg-slate-50 border border-brand-border p-2.5 rounded-lg flex items-center justify-between">
+                  <div className="bg-brand-secondary-bg border border-brand-border p-2.5 rounded-enterprise flex items-center justify-between">
                     <span className="text-brand-text-secondary">Damaged</span>
                     <span className="font-bold text-brand-warning">{damagedCount}</span>
                   </div>
@@ -219,7 +219,7 @@ export const Audits: React.FC = () => {
 
             {/* Discrepancy Warnings */}
             {(missingCount > 0 || damagedCount > 0) && (
-              <Card className="border-red-200 bg-red-50/20">
+              <Card className="border-brand-danger/20 bg-brand-danger/5">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm text-brand-danger flex items-center">
                     <AlertTriangle className="w-4 h-4 mr-1.5" /> Discrepancies Flagged
@@ -288,30 +288,30 @@ export const Audits: React.FC = () => {
                         </TableCell>
                         <TableCell className="text-right">
                           {activeCycle.status === 'Active' && isAuditorOrManager ? (
-                            <div className="flex justify-end space-x-1">
+                            <div className="flex justify-end space-x-1.5">
                               <Button 
                                 variant="outline" 
                                 size="sm" 
-                                className="border-emerald-200 text-brand-success hover:bg-emerald-50 px-2 py-1 text-xs"
+                                className="border-emerald-200 text-brand-success hover:bg-emerald-50 px-2.5 py-1 text-xs"
                                 onClick={() => handleMarkItemStatus(item.tag, 'Verified')}
                               >
-                                <Check className="w-3.5 h-3.5" />
+                                Verify
                               </Button>
                               <Button 
                                 variant="outline" 
                                 size="sm" 
-                                className="border-amber-200 text-brand-warning hover:bg-amber-50 px-2 py-1 text-xs"
+                                className="border-amber-200 text-brand-warning hover:bg-amber-50 px-2.5 py-1 text-xs"
                                 onClick={() => handleMarkItemStatus(item.tag, 'Damaged')}
                               >
-                                <AlertTriangle className="w-3.5 h-3.5" />
+                                Damaged
                               </Button>
                               <Button 
                                 variant="outline" 
                                 size="sm" 
-                                className="border-red-200 text-brand-danger hover:bg-red-50 px-2 py-1 text-xs"
+                                className="border-red-200 text-brand-danger hover:bg-red-50 px-2.5 py-1 text-xs"
                                 onClick={() => handleMarkItemStatus(item.tag, 'Missing')}
                               >
-                                <XCircle className="w-3.5 h-3.5" />
+                                Missing
                               </Button>
                             </div>
                           ) : (

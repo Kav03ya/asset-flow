@@ -88,7 +88,7 @@ export const Notifications: React.FC = () => {
               <CardDescription className="text-xs">You have {unreadCount} unread alert notices</CardDescription>
             </div>
             {unreadCount > 0 && (
-              <Button variant="ghost" size="sm" onClick={handleMarkAllRead} className="text-[10px] text-brand-primary font-semibold hover:bg-blue-50 py-1 px-1.5">
+              <Button variant="ghost" size="sm" onClick={handleMarkAllRead} className="text-[10px] text-brand-primary font-semibold hover:bg-brand-primary-bgLight/40 py-1 px-1.5">
                 Mark all read
               </Button>
             )}
@@ -104,15 +104,15 @@ export const Notifications: React.FC = () => {
                   <div 
                     key={n.id} 
                     className={`p-3 border rounded-enterprise transition-all relative ${
-                      n.isRead ? 'bg-white border-brand-border' : 'bg-blue-50/40 border-blue-100 shadow-xs'
+                      n.isRead ? 'bg-white border-brand-border' : 'bg-brand-primary-bgSoft border-brand-primary-bgLight shadow-soft'
                     }`}
                   >
                     <div className="flex items-start space-x-2.5">
                       <div className={`p-1 rounded-full mt-0.5 ${
-                        n.type === 'allocation' ? 'bg-blue-50 text-brand-primary' :
-                        n.type === 'maintenance' ? 'bg-orange-50 text-brand-maintenance' :
-                        n.type === 'booking' ? 'bg-purple-50 text-brand-reserved' :
-                        n.type === 'transfer' ? 'bg-indigo-50 text-indigo-600' :
+                        n.type === 'allocation' ? 'bg-brand-primary-bgSoft text-brand-primary' :
+                        n.type === 'maintenance' ? 'bg-amber-50 text-brand-maintenance' :
+                        n.type === 'booking' ? 'bg-brand-primary-bgSoft text-brand-primary' :
+                        n.type === 'transfer' ? 'bg-brand-primary-bgSoft text-brand-primary-light' :
                         'bg-red-50 text-brand-danger'
                       }`}>
                         {n.type === 'allocation' ? <UserCheck className="w-3.5 h-3.5" /> :
@@ -171,7 +171,7 @@ export const Notifications: React.FC = () => {
                 placeholder="Search audit trail..."
                 value={logSearch}
                 onChange={(e) => setLogSearch(e.target.value)}
-                className="w-full h-8 bg-slate-50 border border-brand-border rounded-lg pl-8 pr-3 text-xs focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                className="w-full h-8 bg-brand-secondary-bg border border-brand-border rounded-enterprise pl-8 pr-3 text-xs focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
               />
             </div>
           </CardHeader>
@@ -194,7 +194,7 @@ export const Notifications: React.FC = () => {
                       <TableCell className="font-mono text-xs font-semibold text-slate-500">{l.id}</TableCell>
                       <TableCell className="font-semibold text-brand-text-primary text-xs">{l.actor}</TableCell>
                       <TableCell>
-                        <span className="text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">
+                        <span className="text-xs font-medium bg-brand-secondary-bg text-brand-secondary-dark px-2 py-0.5 rounded-full border border-brand-secondary-light">
                           {l.action}
                         </span>
                       </TableCell>

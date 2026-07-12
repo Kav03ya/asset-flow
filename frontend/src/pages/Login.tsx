@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clipboard, ShieldCheck, Mail, Lock, LogIn } from 'lucide-react';
+import { Clipboard } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -88,15 +88,15 @@ export const Login: React.FC = () => {
             )}
 
             {/* Role Tabs Switcher Grid */}
-            <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="grid grid-cols-4 gap-1 p-1 bg-brand-secondary-bg border border-brand-border rounded-enterprise">
               {(['Admin', 'Asset Manager', 'Department Head', 'Employee'] as RoleTab[]).map((role) => (
                 <button
                   key={role}
                   type="button"
                   onClick={() => handleTabChange(role)}
-                  className={`py-2 text-[10px] sm:text-xs font-semibold rounded-md transition-all ${
+                  className={`py-2 text-[10px] sm:text-xs font-semibold rounded-enterprise transition-all ${
                     activeRoleTab === role
-                      ? 'bg-white text-brand-primary shadow-sm'
+                      ? 'bg-white text-brand-primary shadow-soft border border-brand-border/30'
                       : 'text-brand-text-secondary hover:text-brand-text-primary'
                   }`}
                 >
@@ -125,24 +125,13 @@ export const Login: React.FC = () => {
                 placeholder="••••••••"
               />
 
-              {/* Developer Fast-Pass indicator */}
-              <div className="bg-blue-50 border border-blue-100 p-3.5 rounded-enterprise flex items-start space-x-2.5 text-xs text-brand-text-secondary leading-relaxed">
-                <ShieldCheck className="w-4.5 h-4.5 text-brand-primary shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-brand-text-primary">Demo Quick Access Mode</span>
-                  <p className="mt-0.5">
-                    Credentials have been pre-filled for **{activeRoleTab}**. Click "Sign In" directly, or modify the values to test manual verification.
-                  </p>
-                </div>
-              </div>
-
-              <Button type="submit" loading={loading} className="w-full mt-2 py-2.5">
-                <LogIn className="w-4 h-4 mr-2" /> Sign In as {activeRoleTab}
+              <Button type="submit" loading={loading} className="w-full mt-4 py-2.5">
+                Sign In as {activeRoleTab}
               </Button>
             </form>
           </CardContent>
 
-          <CardFooter className="bg-slate-50 py-3 text-[10px] text-center justify-center text-brand-text-secondary rounded-b-enterprise border-t border-brand-border">
+          <CardFooter className="bg-brand-secondary-bg py-3 text-[10px] text-center justify-center text-brand-text-secondary rounded-b-card border-t border-brand-border">
             AssetFlow Compliance Security Policy. Unauthorized access is recorded.
           </CardFooter>
         </Card>

@@ -2,7 +2,7 @@ import React from 'react';
 
 export const TableContainer: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => {
   return (
-    <div className={`w-full overflow-x-auto border border-brand-border rounded-lg shadow-sm bg-white ${className}`}>
+    <div className={`w-full overflow-x-auto border border-brand-border rounded-enterprise shadow-soft bg-white ${className}`}>
       {children}
     </div>
   );
@@ -18,7 +18,7 @@ export const Table: React.FC<React.HTMLAttributes<HTMLTableElement>> = ({ childr
 
 export const TableHeader: React.FC<React.HTMLAttributes<HTMLTableSectionElement>> = ({ children, className = '', ...props }) => {
   return (
-    <thead className={`bg-slate-50 border-b border-brand-border sticky top-0 z-10 ${className}`} {...props}>
+    <thead className={`bg-brand-secondary-bg border-b border-brand-border sticky top-0 z-10 ${className}`} {...props}>
       {children}
     </thead>
   );
@@ -26,7 +26,7 @@ export const TableHeader: React.FC<React.HTMLAttributes<HTMLTableSectionElement>
 
 export const TableBody: React.FC<React.HTMLAttributes<HTMLTableSectionElement>> = ({ children, className = '', ...props }) => {
   return (
-    <tbody className={`divide-y divide-brand-border ${className}`} {...props}>
+    <tbody className={`divide-y divide-brand-border bg-white ${className}`} {...props}>
       {children}
     </tbody>
   );
@@ -34,7 +34,7 @@ export const TableBody: React.FC<React.HTMLAttributes<HTMLTableSectionElement>> 
 
 export const TableRow: React.FC<React.HTMLAttributes<HTMLTableRowElement>> = ({ children, className = '', ...props }) => {
   return (
-    <tr className={`hover:bg-slate-50/70 transition-colors duration-150 ${className}`} {...props}>
+    <tr className={`hover:bg-brand-secondary-bg/60 transition-colors duration-150 ${className}`} {...props}>
       {children}
     </tr>
   );
