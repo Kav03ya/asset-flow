@@ -1,0 +1,307 @@
+{
+  "dashboard": {
+    "categoryData": [
+      { "name": "Electronics", "count": 74, "value": 54000 },
+      { "name": "Furniture", "count": 48, "value": 12000 },
+      { "name": "Vehicles", "count": 12, "value": 180000 },
+      { "name": "Machinery", "count": 18, "value": 95000 },
+      { "name": "Office Spaces", "count": 8, "value": 0 }
+    ],
+    "statusData": [
+      { "name": "Available", "value": 142, "color": "#22C55E" },
+      { "name": "Allocated", "value": 89, "color": "#3B82F6" },
+      { "name": "Reserved", "value": 34, "color": "#7C3AED" },
+      { "name": "Under Maintenance", "value": 12, "color": "#F97316" },
+      { "name": "Lost", "value": 3, "color": "#EF4444" },
+      { "name": "Disposed", "value": 18, "color": "#94A3B8" }
+    ],
+    "utilizationTrend": [
+      { "month": "Jan", "Active": 180, "Maintenance": 8 },
+      { "month": "Feb", "Active": 195, "Maintenance": 10 },
+      { "month": "Mar", "Active": 210, "Maintenance": 15 },
+      { "month": "Apr", "Active": 205, "Maintenance": 12 },
+      { "month": "May", "Active": 220, "Maintenance": 14 },
+      { "month": "Jun", "Active": 231, "Maintenance": 12 }
+    ],
+    "recentActivities": [
+      { "id": 1, "action": "Asset Allocated", "details": "Dell Latitude (AF-0114) assigned to John Connor", "time": "10 mins ago", "type": "info" },
+      { "id": 2, "action": "Maintenance Request Approved", "details": "Forklift AF-0082 scheduled for hydraulics repair", "time": "1 hour ago", "type": "warning" },
+      { "id": 3, "action": "Resource Booked", "details": "Conference Room B2 booked by Robert Patrick (14:00 - 15:30)", "time": "3 hours ago", "type": "success" },
+      { "id": 4, "action": "Audit Discrepancy Flagged", "details": "iPad AF-0309 marked as missing in Engineering Dept Audit", "time": "5 hours ago", "type": "danger" },
+      { "id": 5, "action": "New Asset Registered", "details": "Tesla Model 3 (AF-0043) registered in Logistics", "time": "1 day ago", "type": "info" }
+    ]
+  },
+  "organization": {
+    "departments": [
+      { "id": "DP-01", "name": "Engineering", "head": "John Connor", "parent": "None", "status": "Active" },
+      { "id": "DP-02", "name": "Logistics", "head": "Sarah Connor", "parent": "Operations", "status": "Active" },
+      { "id": "DP-03", "name": "Operations", "head": "Robert Patrick", "parent": "None", "status": "Active" },
+      { "id": "DP-04", "name": "Human Resources", "head": "Marcus Wright", "parent": "None", "status": "Active" }
+    ],
+    "categories": [
+      { "id": "CAT-01", "name": "Electronics", "attributes": "Warranty Period, Processor, RAM", "count": 74 },
+      { "id": "CAT-02", "name": "Furniture", "attributes": "Material, Dimensions", "count": 48 },
+      { "id": "CAT-03", "name": "Vehicles", "attributes": "License Plate, Model Year, Fuel Type", "count": 12 },
+      { "id": "CAT-04", "name": "Machinery", "attributes": "Power Capacity, Last Calibration Date", "count": 18 }
+    ],
+    "employees": [
+      { "id": "EMP-101", "name": "John Connor", "email": "john.connor@assetflow.com", "department": "Engineering", "role": "Employee", "status": "Active" },
+      { "id": "EMP-102", "name": "Sarah Connor", "email": "sarah.connor@assetflow.com", "department": "Logistics", "role": "Admin", "status": "Active" },
+      { "id": "EMP-103", "name": "Robert Patrick", "email": "robert.p@assetflow.com", "department": "Operations", "role": "Department Head", "status": "Active" },
+      { "id": "EMP-104", "name": "Michael Biehn", "email": "michael.b@assetflow.com", "department": "Logistics", "role": "Asset Manager", "status": "Active" },
+      { "id": "EMP-105", "name": "Marcus Wright", "email": "marcus.w@assetflow.com", "department": "Human Resources", "role": "Employee", "status": "Active" },
+      { "id": "EMP-106", "name": "Priya Sharma", "email": "priya.s@assetflow.com", "department": "Engineering", "role": "Employee", "status": "Active" }
+    ]
+  },
+  "assets": [
+    {
+      "tag": "AF-0114",
+      "name": "MacBook Pro 16\" M3",
+      "category": "Electronics",
+      "serial": "C02F1234QW01",
+      "acqDate": "2025-10-15",
+      "cost": 2499,
+      "condition": "New",
+      "location": "Engineering Hub",
+      "status": "Allocated",
+      "currentHolder": "Priya Sharma",
+      "expectedReturn": "2026-08-15",
+      "isBookable": false,
+      "history": [
+        { "date": "2025-10-15", "action": "Asset Registered", "user": "Sarah Connor", "notes": "Initial setup" },
+        { "date": "2025-10-16", "action": "Allocated", "user": "Priya Sharma", "notes": "Engineering team dev setup" }
+      ]
+    },
+    {
+      "tag": "AF-0082",
+      "name": "Industrial Forklift T500",
+      "category": "Machinery",
+      "serial": "FK-89021-X",
+      "acqDate": "2024-03-12",
+      "cost": 45000,
+      "condition": "Fair",
+      "location": "Warehouse B",
+      "status": "Available",
+      "isBookable": true,
+      "history": [
+        { "date": "2024-03-12", "action": "Asset Registered", "user": "Sarah Connor" },
+        { "date": "2026-05-10", "action": "Returned", "user": "Warehouse Staff", "notes": "Brake pads replaced" }
+      ]
+    },
+    {
+      "tag": "AF-0043",
+      "name": "Tesla Model 3",
+      "category": "Vehicles",
+      "serial": "5YJ3E1EA5KF12345",
+      "acqDate": "2025-01-20",
+      "cost": 39990,
+      "condition": "Good",
+      "location": "HQ Garage",
+      "status": "Reserved",
+      "currentHolder": "Robert Patrick",
+      "expectedReturn": "2026-07-20",
+      "isBookable": true,
+      "history": [
+        { "date": "2025-01-20", "action": "Asset Registered", "user": "Sarah Connor" },
+        { "date": "2026-07-10", "action": "Reserved for site visit", "user": "Robert Patrick" }
+      ]
+    },
+    {
+      "tag": "AF-0021",
+      "name": "Ergonomic Desk Chair V2",
+      "category": "Furniture",
+      "serial": "CH-992-01",
+      "acqDate": "2024-09-05",
+      "cost": 350,
+      "condition": "Good",
+      "location": "Operations Floor",
+      "status": "Available",
+      "isBookable": false,
+      "history": [
+        { "date": "2024-09-05", "action": "Asset Registered", "user": "Sarah Connor" }
+      ]
+    },
+    {
+      "tag": "AF-0309",
+      "name": "iPad Air 10.9\"",
+      "category": "Electronics",
+      "serial": "DMP89201L92",
+      "acqDate": "2024-11-12",
+      "cost": 599,
+      "condition": "Good",
+      "location": "Engineering Hub",
+      "status": "Under Maintenance",
+      "isBookable": false,
+      "history": [
+        { "date": "2024-11-12", "action": "Asset Registered", "user": "Sarah Connor" },
+        { "date": "2026-07-10", "action": "Maintenance Requested", "user": "John Connor", "notes": "Battery depletes rapidly" }
+      ]
+    }
+  ],
+  "bookings": {
+    "list": [
+      {
+        "id": "BK-1001",
+        "resourceName": "Conference Room B2",
+        "resourceId": "RM-B2",
+        "user": "Robert Patrick",
+        "date": "2026-07-12",
+        "start": "09:00",
+        "end": "10:00",
+        "purpose": "Quarterly Asset Audit Review",
+        "status": "Completed"
+      },
+      {
+        "id": "BK-1002",
+        "resourceName": "Tesla Model 3 (AF-0043)",
+        "resourceId": "AF-0043",
+        "user": "Michael Biehn",
+        "date": "2026-07-12",
+        "start": "10:30",
+        "end": "12:00",
+        "purpose": "Deliver electronic parts to Warehouse B",
+        "status": "Ongoing"
+      },
+      {
+        "id": "BK-1003",
+        "resourceName": "Conference Room B2",
+        "resourceId": "RM-B2",
+        "user": "Priya Sharma",
+        "date": "2026-07-12",
+        "start": "13:00",
+        "end": "14:30",
+        "purpose": "Engineering Sprint Planning",
+        "status": "Upcoming"
+      },
+      {
+        "id": "BK-1004",
+        "resourceName": "Industrial Forklift T500",
+        "resourceId": "AF-0082",
+        "user": "John Connor",
+        "date": "2026-07-13",
+        "start": "09:00",
+        "end": "11:00",
+        "purpose": "Unload incoming server racks",
+        "status": "Upcoming"
+      }
+    ],
+    "resources": [
+      { "id": "RM-B2", "name": "Conference Room B2", "type": "Room", "location": "HQ Floor 2" },
+      { "id": "RM-A1", "name": "Boardroom A1", "type": "Room", "location": "HQ Floor 3" },
+      { "id": "AF-0043", "name": "Tesla Model 3 (AF-0043)", "type": "Vehicle", "location": "Garage B" },
+      { "id": "AF-0082", "name": "Industrial Forklift T500 (AF-0082)", "type": "Machinery", "location": "Warehouse B" }
+    ]
+  },
+  "maintenance": [
+    {
+      "id": "MN-2001",
+      "assetTag": "AF-0309",
+      "assetName": "iPad Air 10.9\"",
+      "issue": "Battery depletes rapidly and case is slightly bloated",
+      "priority": "High",
+      "status": "Pending",
+      "raisedBy": "John Connor",
+      "dateCreated": "2026-07-10"
+    },
+    {
+      "id": "MN-2002",
+      "assetTag": "AF-0082",
+      "assetName": "Industrial Forklift T500",
+      "issue": "Hydraulics arm is making squeaking noise under heavy load",
+      "priority": "Medium",
+      "status": "Approved",
+      "raisedBy": "Warehouse Staff",
+      "dateCreated": "2026-07-11"
+    },
+    {
+      "id": "MN-2003",
+      "assetTag": "AF-0114",
+      "assetName": "MacBook Pro 16\" M3",
+      "issue": "Broken return key on keyboard",
+      "priority": "Low",
+      "status": "In Progress",
+      "raisedBy": "Priya Sharma",
+      "technician": "TechSupport - Kyle Reese",
+      "dateCreated": "2026-07-08"
+    }
+  ],
+  "audits": [
+    {
+      "id": "AUD-3001",
+      "name": "Q3 Laptop & IT Audit",
+      "scope": "Engineering Department",
+      "auditor": "Michael Biehn",
+      "dueDate": "2026-07-25",
+      "status": "Active",
+      "items": [
+        { "tag": "AF-0114", "name": "MacBook Pro 16\" M3", "category": "Electronics", "expectedLocation": "Engineering Hub", "holder": "Priya Sharma", "auditStatus": "Verified", "verifiedDate": "2026-07-11" },
+        { "tag": "AF-0309", "name": "iPad Air 10.9\"", "category": "Electronics", "expectedLocation": "Engineering Hub", "holder": "John Connor", "auditStatus": "Damaged", "verifiedDate": "2026-07-12" },
+        { "tag": "AF-0055", "name": "ThinkPad T14 Gen 4", "category": "Electronics", "expectedLocation": "Engineering Hub", "holder": "Marcus Wright", "auditStatus": "Pending" },
+        { "tag": "AF-0168", "name": "Logitech MX Master 3", "category": "Electronics", "expectedLocation": "Engineering Hub", "holder": "John Connor", "auditStatus": "Pending" }
+      ]
+    },
+    {
+      "id": "AUD-3000",
+      "name": "Q2 Logistics Depot Audit",
+      "scope": "Logistics Fleet",
+      "auditor": "Sarah Connor",
+      "dueDate": "2026-06-15",
+      "status": "Closed",
+      "items": [
+        { "tag": "AF-0043", "name": "Tesla Model 3", "category": "Vehicles", "expectedLocation": "HQ Garage", "holder": "Robert Patrick", "auditStatus": "Verified", "verifiedDate": "2026-06-10" },
+        { "tag": "AF-0082", "name": "Industrial Forklift T500", "category": "Machinery", "expectedLocation": "Warehouse B", "holder": "Warehouse Staff", "auditStatus": "Verified", "verifiedDate": "2026-06-11" }
+      ]
+    }
+  ],
+  "reports": {
+    "usageComparison": [
+      { "name": "Server Racks", "UsedHours": 720, "IdleHours": 20 },
+      { "name": "Forklifts", "UsedHours": 480, "IdleHours": 120 },
+      { "name": "Fleet Vehicles", "UsedHours": 510, "IdleHours": 210 },
+      { "name": "Dev Laptops", "UsedHours": 640, "IdleHours": 80 },
+      { "name": "Projectors", "UsedHours": 180, "IdleHours": 420 }
+    ],
+    "maintenanceFreq": [
+      { "month": "Jan", "Electronics": 4, "HeavyMachinery": 2, "Fleet": 1 },
+      { "month": "Feb", "Electronics": 6, "HeavyMachinery": 3, "Fleet": 0 },
+      { "month": "Mar", "Electronics": 3, "HeavyMachinery": 1, "Fleet": 2 },
+      { "month": "Apr", "Electronics": 8, "HeavyMachinery": 5, "Fleet": 4 },
+      { "month": "May", "Electronics": 5, "HeavyMachinery": 2, "Fleet": 1 },
+      { "month": "Jun", "Electronics": 9, "HeavyMachinery": 4, "Fleet": 3 }
+    ],
+    "deptAlloc": [
+      { "name": "Engineering", "value": 45, "color": "#2563EB" },
+      { "name": "Logistics", "value": 25, "color": "#3B82F6" },
+      { "name": "Operations", "value": 20, "color": "#7C3AED" },
+      { "name": "HR", "value": 10, "color": "#94A3B8" }
+    ],
+    "heatmapData": [
+      { "day": "Mon", "hours": [0.1, 0.3, 0.8, 0.9, 0.6, 0.7, 0.8, 0.4, 0.1] },
+      { "day": "Tue", "hours": [0.2, 0.4, 0.9, 0.95, 0.7, 0.8, 0.9, 0.5, 0.2] },
+      { "day": "Wed", "hours": [0.1, 0.3, 0.7, 0.85, 0.5, 0.6, 0.7, 0.3, 0.1] },
+      { "day": "Thu", "hours": [0.2, 0.5, 0.85, 0.9, 0.6, 0.7, 0.8, 0.4, 0.2] },
+      { "day": "Fri", "hours": [0.3, 0.6, 0.9, 0.7, 0.4, 0.5, 0.6, 0.3, 0.1] }
+    ],
+    "hoursLabels": ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+    "nearRetirement": [
+      { "tag": "AF-0010", "name": "MacBook Pro Intel Core i7", "category": "Electronics", "acqDate": "2020-04-12", "lifespanYears": 5, "status": "Allocated" },
+      { "tag": "AF-0078", "name": "Pallet Jack HeavyDuty", "category": "Machinery", "acqDate": "2019-10-15", "lifespanYears": 7, "status": "Available" },
+      { "tag": "AF-0012", "name": "Delivery Van Ford Transit", "category": "Vehicles", "acqDate": "2018-05-20", "lifespanYears": 8, "status": "Under Maintenance" }
+    ]
+  },
+  "notifications": {
+    "list": [
+      { "id": "NT-501", "type": "allocation", "title": "Asset Allocated successfully", "content": "Dell Latitude AF-0114 has been assigned to Priya Sharma. Expected return: 2026-08-15.", "time": "15 mins ago", "isRead": false },
+      { "id": "NT-502", "type": "maintenance", "title": "Maintenance Order Approved", "content": "Forklift AF-0082 has been approved for hydraulic maintenance repair work.", "time": "1 hour ago", "isRead": false },
+      { "id": "NT-503", "type": "booking", "title": "Booking Confirmed", "content": "Conference Room B2 reservation confirmed for Robert Patrick today (09:00 - 10:00).", "time": "3 hours ago", "isRead": true },
+      { "id": "NT-504", "type": "audit", "title": "Audit Discrepancy Flagged", "content": "iPad Air AF-0309 marked as damaged by auditor Michael Biehn during cycle AUD-3001.", "time": "5 hours ago", "isRead": false },
+      { "id": "NT-505", "type": "transfer", "title": "Asset Transfer Requested", "content": "John Connor requested a transfer of Laptop AF-0114 from Priya Sharma.", "time": "1 day ago", "isRead": true }
+    ],
+    "auditLogs": [
+      { "id": "LOG-7001", "actor": "Sarah Connor (Admin)", "action": "Promoted Employee", "target": "Michael Biehn to Asset Manager", "timestamp": "2026-07-12 09:15 AM", "ipAddress": "192.168.1.45" },
+      { "id": "LOG-7002", "actor": "Sarah Connor (Admin)", "action": "Registered Asset", "target": "Tesla Model 3 (AF-0043)", "timestamp": "2026-07-12 08:30 AM", "ipAddress": "192.168.1.45" },
+      { "id": "LOG-7003", "actor": "Michael Biehn (Manager)", "action": "Approved Maintenance", "target": "Forklift AF-0082 Order MN-2002", "timestamp": "2026-07-12 08:12 AM", "ipAddress": "192.168.1.99" },
+      { "id": "LOG-7004", "actor": "John Connor (Employee)", "action": "Booked Resource", "target": "Forklift T500 for 2026-07-13", "timestamp": "2026-07-11 04:30 PM", "ipAddress": "192.168.2.11" }
+    ]
+  }
+}
